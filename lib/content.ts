@@ -2,6 +2,9 @@ export type Metric = { value: string; label: string }
 
 export type Project = {
   slug: string
+  start: string
+  tone: [string, string]
+  question: string
   name: string
   repo: string
   zh?: string
@@ -38,22 +41,97 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/leeliangchieh/',
 }
 
-export const PROJECTS: Project[] = [
+const ALL: Project[] = [
+  {
+    slug: 'breeze-function-calling',
+    start: '2024-05-01',
+    tone: ['#d8c6ff', '#5a73c6'],
+    question: 'Function-calling benchmarks existed only in English, so tool use in Traditional Chinese could not be measured.',
+    name: 'Traditional Chinese Function Calling',
+    repo: 'ROCLING 2024',
+    org: 'MediaTek Research · Breeze Team',
+    period: 'May 2024 – Aug 2024',
+    role: 'Deep learning research intern · first author',
+    cover: '',
+    tagline: 'A localized benchmark for how well language models call tools in Traditional Chinese, later used to evaluate MediaTek Breeze 2.',
+    tags: [],
+    metrics: [
+      { value: '84% vs 78%', label: 'GPT-4o multi-function execution, Traditional Chinese vs English' },
+      { value: 'Breeze 2', label: 'benchmark adopted to evaluate MediaTek’s 3B and 8B models' },
+    ],
+    problem:
+      'Function calling lets a language model use tools, but the standard benchmarks were written in English. Without a Traditional Chinese version, there was no way to tell whether a model that calls tools well in English also does so for Taiwanese users.',
+    approach: [
+      'Localized the queries and reference answers for Taiwanese usage and terminology.',
+      'Scored answers by abstract-syntax-tree matching and by executing the calls, across nine task categories.',
+      'Evaluated four models in both languages and compared results task by task.',
+    ],
+    diagram: `flowchart LR
+  A[English function-calling<br/>benchmark] --> B[Localize queries + answers<br/>Taiwanese usage]
+  B --> C[Model under test]
+  C --> D[Generated function call]
+  D --> E[AST matching]
+  D --> F[Execution check]
+  E & F --> G[Score per task category<br/>Chinese vs English]`,
+    results: [
+      'Performance depended on both language and task: GPT-4o scored 84% in Traditional Chinese versus 78% in English on multiple-function execution, despite its overall advantage in English.',
+      'MediaTek adopted the benchmark to evaluate Breeze 2 (3B and 8B). The study was published at ROCLING 2024, with me as first author.',
+    ],
+    myPart: ['Built the benchmark, ran the evaluation and wrote the paper.'],
+    stack: ['Python', 'Hugging Face', 'AST parsing'],
+    links: [{ label: 'Paper (ACL Anthology)', href: 'https://aclanthology.org/2024.rocling-1.26/' }],
+  },
+  {
+    slug: 'clinai',
+    start: '2023-09-01',
+    tone: ['#fbf2ff', '#ffbcf9'],
+    question: 'Health-screening reports are full of numbers that patients cannot interpret on their own.',
+    name: 'ClinAI',
+    repo: 'NTU Creativity and Entrepreneurship Program',
+    org: 'NTU Creativity and Entrepreneurship Program',
+    period: 'Sep 2023 – Jul 2024',
+    role: 'Product and development lead',
+    cover: '',
+    tagline: 'A conversational assistant that explains health-screening results in plain language, answers follow-up questions and sends check-up reminders.',
+    tags: [],
+    metrics: [
+      { value: '300+', label: 'survey responses turned into product requirements' },
+      { value: '2nd place', label: 'NTUE Entrepreneurship Competition' },
+    ],
+    problem:
+      'After a health check, people receive pages of values and reference ranges. Most cannot tell which results matter or what to do next, and clinics have little time to explain.',
+    approach: [
+      'Surveyed 300+ people and worked with Kangde Clinic in Hsinchu to find which questions patients actually ask.',
+      'Designed a chat assistant that explains each value in plain language and answers follow-up questions.',
+      'Added reminders for the next check-up, and refined the design from MVP feedback.',
+    ],
+    diagram: `flowchart LR
+  A[Screening report] --> B[Extract values +<br/>reference ranges]
+  B --> C[Plain-language<br/>explanation]
+  C --> D[Follow-up questions<br/>chat]
+  D --> E[Check-up reminders]`,
+    results: ['Second Place at the NTUE Entrepreneurship Competition (May 2024).'],
+    myPart: ['Led product positioning and design, and coordinated development.'],
+    stack: ['LLM', 'Product design', 'User research'],
+    links: [],
+  },
   {
     slug: 'second-thoughts',
+    start: '2026-02-02',
+    tone: ['#c9e4ff', '#2b438d'],
+    question: 'Can one correct reasoning step fix a wrong answer, and do math and multi-hop factual questions differ?',
     name: 'Second Thoughts',
     repo: 'speech-answer-revision',
     org: 'NTU Speech Lab · Prof. Hung-yi Lee',
     period: 'Feb 2026 – present',
     role: 'Undergraduate researcher',
-    cover: '/art/speech.svg',
+    cover: '',
     tagline:
       'When a speech-language model gets a reasoning question wrong, can a correct intermediate step fix it? Math and multi-hop factual questions behave very differently.',
     tags: ['Speech LLMs', 'Reasoning', 'Evaluation'],
     metrics: [
-      { value: '~40%', label: 'wrong math answers fixed by one correct step' },
-      { value: '1–4%', label: 'wrong factual answers fixed by one correct hop fact' },
-      { value: '63%', label: 'fixed when the model is given the answer' },
+      { value: '~40%', label: 'of wrong math answers fixed by one correct step' },
+      { value: '1–4%', label: 'of wrong factual answers fixed by one hop fact (63% when given the answer)' },
     ],
     problem:
       'A model that changes its answer is not always wrong, and one that holds it is not always right. The useful question is where in the reasoning chain a correction helps. This project asks whether evidence about a single reasoning step can repair a wrong answer, and whether that differs between math problems (GSM8K, solved step by step) and multi-hop factual questions (MuSiQue, answered by chaining facts).',
@@ -88,19 +166,21 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'cascadeguard',
+    start: '2026-02-01',
+    tone: ['#5a73c6', '#1d2a5e'],
+    question: 'How can several deepfake detectors meet an error limit without running all of them on every video?',
     name: 'CascadeGuard',
     repo: 'deepfake-cascade-fusion',
     org: 'NTU IM Optimization Lab · Prof. Frank Yeong-Sung Lin',
     period: 'Feb 2026 – present',
     role: 'Project lead (team of six)',
-    cover: '/art/deepfake.svg',
+    cover: '',
     tagline:
       'Cost-aware deepfake forensics: run cheap detectors first and forward only uncertain videos, instead of running every detector on every input.',
     tags: ['Deepfake detection', 'Optimization', 'MILP'],
     metrics: [
-      { value: '54%', label: 'lower latency on Celeb-DF v2' },
-      { value: '0.3354', label: 'FAR + FRR (vs 0.3519 parallel)' },
-      { value: '6.7M', label: 'cascade configurations searched' },
+      { value: '54%', label: 'lower latency than running all detectors (2,676 → 1,234 ms)' },
+      { value: '0.3519 → 0.3354', label: 'FAR + FRR, lower error at the same time' },
     ],
     problem:
       'No single deepfake detector is reliable across datasets, but running several on every video multiplies cost. How should detectors be ordered, weighted and thresholded so that the system meets an error limit at the lowest latency?',
@@ -134,17 +214,20 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'expertpilot',
+    start: '2025-07-01',
+    tone: ['#f3d6ff', '#c9e4ff'],
+    question: 'Early routing mistakes propagate through a chain of experts. Can a router learn to avoid them?',
     name: 'ExpertPilot',
     repo: 'expertpilot',
     org: 'Academia Sinica CITI · Dr. Chiu-Han Hsiao',
     period: 'Jul 2025 – Jan 2026',
     role: 'Research assistant',
-    cover: '/art/moe.svg',
+    cover: '',
     tagline:
       'Reinforcement-learning routing for mixture-of-experts models that penalizes early errors and the errors they propagate down the chain.',
     tags: ['Mixture of experts', 'Reinforcement learning', 'Optimization'],
     metrics: [
-      { value: '0.9986', label: 'ROC-AUC (MNIST proof of concept)' },
+      { value: '0.9986', label: 'ROC-AUC with error-aware routing (MNIST)' },
       { value: '1.87%', label: 'equal error rate' },
     ],
     problem:
@@ -176,19 +259,22 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'taide-case-manager',
+    start: '2024-07-01',
+    tone: ['#7f9be6', '#2b438d'],
+    question: 'Case managers need oncology answers they can trace back to the hospital’s own leaflets.',
     name: 'TAIDE Case Manager',
     zh: 'TAIDE 個管師',
     repo: 'taide-case-manager',
     org: 'Academia Sinica CITI × Taichung Veterans General Hospital',
     period: 'Jul 2024 – Jul 2025',
     role: 'Research collaboration · data ingestion and vector search',
-    cover: '/art/casemgr.svg',
+    cover: '',
     tagline:
       'An oncology patient-education assistant that lets case managers retrieve source-traceable answers, and learns from their ratings.',
     tags: ['RAG', 'Healthcare', 'Vector search'],
     metrics: [
-      { value: '1,024-d', label: 'Mistral embeddings' },
-      { value: '3', label: 'cancer types: breast, lung, colorectal' },
+      { value: 'Source-linked', label: 'every answer points back to the leaflet it came from' },
+      { value: 'Rating-aware', label: 'well-rated answers are reused; poorly rated ones are filtered out' },
     ],
     problem:
       'Oncology case managers answer the same patient questions again and again. The answers exist in the hospital’s patient-education leaflets, but finding the right passage takes time, and answers must be traceable to a source.',
@@ -221,19 +307,22 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'ipb',
+    start: '2024-01-01',
+    tone: ['#ffbcf9', '#d8c6ff'],
+    question: 'Older adults on several prescriptions miss doses, and caregivers cannot tell when.',
     name: 'Intelligent Pill Butler',
     zh: 'IPB 智藥管家',
     repo: 'ipb-pill-butler',
     org: 'Coding101 · Silver Medal and Popularity Award',
     period: 'Jan 2024 – Mar 2024',
     role: 'Team lead (team of six)',
-    cover: '/art/pillbox.svg',
+    cover: '',
     tagline:
       'A smart pillbox that sorts and dispenses pills, reminds by voice, and shows caregivers whether each dose was taken.',
     tags: ['Hardware', 'Computer vision', 'Web app'],
     metrics: [
-      { value: '70+', label: 'caregivers at the NTUH workshop' },
-      { value: 'Silver', label: 'Coding101 + Popularity Award' },
+      { value: '70+', label: 'caregivers tested it in a two-week NTUH workshop' },
+      { value: 'Missed doses visible', label: 'a weight sensor logs each pickup for caregivers' },
     ],
     problem:
       'Older adults often manage several chronic prescriptions, and missed or wrong doses are common. Caregivers have to plan their own day around someone else’s medication schedule.',
@@ -266,18 +355,21 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'foco',
+    start: '2026-02-01',
+    tone: ['#474d66', '#1b1d2a'],
+    question: 'Focus timers are easy to start and easy to abandon.',
     name: 'FOCO',
     repo: 'foco-app',
     org: 'National Taiwan University · team project',
     period: 'Spring 2026',
     role: 'Team member',
-    cover: '/art/foco.svg',
+    cover: '',
     tagline:
       'A focus-companion mobile app where a virtual pet grows as you complete focus sessions, with reflection prompts and a working-style summary.',
     tags: ['Mobile app', 'Full stack'],
     metrics: [
-      { value: 'Expo 54', label: 'React Native app' },
-      { value: 'Supabase', label: 'Postgres + edge functions' },
+      { value: 'Distractions tracked', label: 'pauses and app switches recorded per session' },
+      { value: 'Personal length', label: 'recommends the session length that works best for you' },
     ],
     problem:
       'Focus timers are easy to start and easy to abandon. FOCO turns "getting things done" into a game and shows people how they actually work.',
@@ -305,12 +397,15 @@ export const PROJECTS: Project[] = [
   },
 ]
 
+export const PROJECTS: Project[] = [...ALL].sort((a, b) => b.start.localeCompare(a.start))
+
 export type Publication = {
   title: string
   authors: string
   venue: string
   note: string
   href?: string
+  pdf?: string
 }
 
 export const PUBLICATIONS: Publication[] = [
@@ -326,6 +421,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'ROCLING 2024',
     note: 'First author · pp. 215–220',
     href: 'https://aclanthology.org/2024.rocling-1.26/',
+    pdf: 'https://aclanthology.org/2024.rocling-1.26.pdf',
   },
 ]
 

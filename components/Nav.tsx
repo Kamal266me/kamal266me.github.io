@@ -8,7 +8,7 @@ export default function Nav() {
       <div className="nav-links">
         <Link href="/#projects">Projects</Link>
         <Link href="/#publications">Publications</Link>
-        <Link href="/#experience">Experience</Link>
+        <Link href="/#awards" className="hide-sm">Awards</Link>
         <a href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>

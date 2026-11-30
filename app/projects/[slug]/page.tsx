@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Mermaid from '@/components/Mermaid'
+import Cover from '@/components/Cover'
 import { PROJECTS } from '@/lib/content'
 
 export const dynamicParams = false
@@ -38,7 +39,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="detail-facts">
               <div><span className="kicker">Period</span>{p.period}</div>
               <div><span className="kicker">Role</span>{p.role}</div>
-              <div><span className="kicker">Repo</span>{p.repo}</div>
+              
             </div>
             <div className="hero-actions">
               {p.links.map((l, k) => (
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
-          <img src={p.cover} alt="" className="detail-cover" />
+          <Cover p={p} className="detail-cover" />
         </div>
 
         <div className="metric-row">
