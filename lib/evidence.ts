@@ -33,7 +33,7 @@ export const EVIDENCE: Record<string, Evidence> = {
         ['Celeb-DF v2', '0.3354', '1,234', '0.3519', '2,676'],
         ['DFDC', '0.5824', '432', '0.5921', '366'],
       ],
-      note: 'Parallel weights and threshold come from a 1% grid with ±10% refinement, then MILP (HiGHS): proven optimal on FF++ and Celeb-DF v2, within a 7.2% gap on DFDC. All errors counted video by video on held-out halves. The cascade also wins on both balanced mixed sets.',
+      note: 'Parallel weights and threshold come from a 1% grid with ±10% refinement, then MILP (HiGHS): proven optimal on FF++ and Celeb-DF v2, within a 7.2% gap on DFDC. All errors counted video by video on each full test set. The cascade also wins on both balanced mixed sets.',
     },
     figures: [
       {
