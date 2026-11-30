@@ -52,7 +52,7 @@ const ALL: Project[] = [
     org: 'MediaTek Research · Breeze Team',
     period: 'May 2024 – Aug 2024',
     role: 'Deep learning research intern · first author',
-    cover: '',
+    cover: '/covers/breeze-function-calling.jpg',
     tagline: 'A localized benchmark for how well language models call tools in Traditional Chinese, later used to evaluate MediaTek Breeze 2.',
     tags: [],
     metrics: [
@@ -125,7 +125,7 @@ const ALL: Project[] = [
     org: 'NTU Speech Lab · Prof. Hung-yi Lee',
     period: 'Feb 2026 – present',
     role: 'Undergraduate researcher',
-    cover: '',
+    cover: '/covers/second-thoughts.jpg',
     tagline:
       'When a speech-language model gets a reasoning question wrong, can a correct intermediate step fix it? Math and multi-hop factual questions behave very differently.',
     tags: ['Speech LLMs', 'Reasoning', 'Evaluation'],
@@ -174,7 +174,7 @@ const ALL: Project[] = [
     org: 'NTU IM Optimization Lab · Prof. Frank Yeong-Sung Lin',
     period: 'Feb 2026 – present',
     role: 'Project lead (team of six)',
-    cover: '',
+    cover: '/covers/cascadeguard.jpg',
     tagline:
       'Cost-aware deepfake forensics: run cheap detectors first and forward only uncertain videos, instead of running every detector on every input.',
     tags: ['Deepfake detection', 'Optimization', 'MILP'],
@@ -222,7 +222,7 @@ const ALL: Project[] = [
     org: 'Academia Sinica CITI · Dr. Chiu-Han Hsiao',
     period: 'Jul 2025 – Jan 2026',
     role: 'Research assistant',
-    cover: '',
+    cover: '/covers/expertpilot.jpg',
     tagline:
       'Reinforcement-learning routing for mixture-of-experts models that penalizes early errors and the errors they propagate down the chain.',
     tags: ['Mixture of experts', 'Reinforcement learning', 'Optimization'],
@@ -268,7 +268,7 @@ const ALL: Project[] = [
     org: 'Academia Sinica CITI × Taichung Veterans General Hospital',
     period: 'Jul 2024 – Jul 2025',
     role: 'Research collaboration · data ingestion and vector search',
-    cover: '',
+    cover: '/covers/taide-case-manager.jpg',
     tagline:
       'An oncology patient-education assistant that lets case managers retrieve source-traceable answers, and learns from their ratings.',
     tags: ['RAG', 'Healthcare', 'Vector search'],
@@ -316,7 +316,7 @@ const ALL: Project[] = [
     org: 'Coding101 · Silver Medal and Popularity Award',
     period: 'Jan 2024 – Mar 2024',
     role: 'Team lead (team of six)',
-    cover: '',
+    cover: '/covers/ipb.jpg',
     tagline:
       'A smart pillbox that sorts and dispenses pills, reminds by voice, and shows caregivers whether each dose was taken.',
     tags: ['Hardware', 'Computer vision', 'Web app'],
@@ -363,7 +363,7 @@ const ALL: Project[] = [
     org: 'National Taiwan University · team project',
     period: 'Spring 2026',
     role: 'Team member',
-    cover: '',
+    cover: '/covers/foco.jpg',
     tagline:
       'A focus-companion mobile app where a virtual pet grows as you complete focus sessions, with reflection prompts and a working-style summary.',
     tags: ['Mobile app', 'Full stack'],
