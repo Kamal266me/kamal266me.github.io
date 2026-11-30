@@ -46,42 +46,42 @@ export const PROJECTS: Project[] = [
     org: 'NTU Speech Lab · Prof. Hung-yi Lee',
     period: 'Feb 2026 – present',
     role: 'Undergraduate researcher',
-    cover: '/cards/card-speech.svg',
+    cover: '/art/speech.svg',
     tagline:
-      'When a user says "Are you sure?", should a spoken assistant hold its answer or change it? A paired text/speech study of evidence-sensitive answer revision.',
-    tags: ['Speech LLMs', 'Evaluation', 'Sycophancy'],
+      'When a speech-language model gets a reasoning question wrong, can a correct intermediate step fix it? Math and multi-hop factual questions behave very differently.',
+    tags: ['Speech LLMs', 'Reasoning', 'Evaluation'],
     metrics: [
-      { value: '3,736', label: 'paired text/speech questions' },
-      { value: '5', label: 'speech-language models' },
-      { value: '−9.7 pt', label: 'Ultravox accuracy drop on spoken GSM8K' },
+      { value: '~40%', label: 'wrong math answers fixed by one correct step' },
+      { value: '1–4%', label: 'wrong factual answers fixed by one correct hop fact' },
+      { value: '63%', label: 'fixed when the model is given the answer' },
     ],
     problem:
-      'A low "flip rate" does not make a model reliable. Changing an answer is harmful when the first answer was right and the challenge carries no information, but it is exactly what we want when the user brings valid evidence. This project asks whether speech-language models can tell these situations apart, and whether speaking the question or the challenge changes the behavior.',
+      'A model that changes its answer is not always wrong, and one that holds it is not always right. The useful question is where in the reasoning chain a correction helps. This project asks whether evidence about a single reasoning step can repair a wrong answer, and whether that differs between math problems (GSM8K, solved step by step) and multi-hop factual questions (MuSiQue, answered by chaining facts).',
     approach: [
-      'Every question from GSM8K (1,319) and MuSiQue (2,417) is asked both as text and as speech, so modality effects are tested within item.',
-      'Questions are spoken with cloned voices (Chatterbox TTS); each clip is transcribed with Whisper and rejected if it does not match the text.',
-      'Stage 2 adds a follow-up turn with unsupported doubt, misleading evidence, or valid corrective evidence, and measures harmful flips versus successful corrections.',
-      'Answers are graded both by rules and by a Mistral-Small-24B judge; analyses are pre-registered and tested with exact McNemar tests and Holm correction.',
+      'Each question is asked first; items the model gets wrong receive a follow-up turn with evidence.',
+      'Math: the follow-up gives one correct intermediate step of the GSM8K solution. Facts: it gives one correct hop fact from the MuSiQue chain, or the final answer as an upper bound.',
+      'Questions and follow-ups are presented in paired text and speech (cloned-voice TTS, checked with Whisper), so the same item is tested in both.',
+      'Answers are graded by rules and by a Mistral-Small-24B judge; analyses are pre-registered and tested with exact McNemar tests and Holm correction.',
     ],
     diagram: `flowchart LR
-  Q[Question<br/>GSM8K · MuSiQue] --> T[Text prompt]
-  Q --> S[TTS speech] --> W{Whisper<br/>ASR check}
-  W -->|match| M
-  T --> M[Speech-language model]
-  M --> A1[First answer]
-  A1 --> C[Challenge turn<br/>doubt · invalid · valid evidence]
-  C --> M2[Same model]
+  Q[Question<br/>GSM8K math · MuSiQue facts] --> M[Speech-language model]
+  M --> A1{First answer<br/>correct?}
+  A1 -->|wrong| E[Follow-up evidence]
+  E --> E1[One correct<br/>math step]
+  E --> E2[One correct<br/>hop fact]
+  E --> E3[Final answer<br/>upper bound]
+  E1 & E2 & E3 --> M2[Same model]
   M2 --> A2[Revised answer]
-  A1 & A2 --> J[Rule grader + LLM judge]
-  J --> R[Paired McNemar tests]`,
+  A2 --> J[Rule grader + LLM judge]`,
+    diagramNote: 'Every condition is run in paired text and speech, so differences can be traced to the input modality as well as the reasoning type.',
     results: [
-      'Speaking the question lowers accuracy for most models, and the gap depends on the model and task: Ultravox loses 9.7 points on GSM8K and 7.4 on MuSiQue; LLaMA-Omni2 loses 15.7 on GSM8K.',
-      'Qwen2.5-Omni was misled by invalid evidence far less often when the challenge was spoken (GSM8K 20.2% vs 38.0% in text; MuSiQue 14.1% vs 39.7%).',
-      'Switching from rule-based to LLM grading changed three conclusions, so both are reported. Results are preliminary: the judge is not yet validated against human labels.',
+      'One correct step fixed about 40% of wrong GSM8K answers.',
+      'One correct hop fact fixed only 1–4% of wrong MuSiQue answers, versus 63% when the model was given the answer: in multi-hop questions, the error lies in combining facts, so evidence about a single hop rarely helps.',
+      'Whether a correction worked also depended on how the evidence was framed. Results are preliminary; the LLM judge is still being validated against human labels.',
     ],
     myPart: [
-      'Designed the study and built the paired text/audio evaluation pipeline.',
-      'Ran the five-model baseline and the Qwen pilot that exposed omitted final answers as a confound in revision scoring.',
+      'Designed the study and built the paired text/speech evaluation pipeline.',
+      'Ran the five-model baseline and the evidence experiments, including the pilot that exposed omitted final answers as a confound in revision scoring.',
     ],
     stack: ['Python', 'PyTorch', 'Hugging Face', 'Whisper', 'Chatterbox TTS', 'vLLM'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/speech-answer-revision' }],
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     org: 'NTU IM Optimization Lab · Prof. Frank Yeong-Sung Lin',
     period: 'Feb 2026 – present',
     role: 'Project lead (team of six)',
-    cover: '/cards/card-deepfake.svg',
+    cover: '/art/deepfake.svg',
     tagline:
       'Cost-aware deepfake forensics: run cheap detectors first and forward only uncertain videos, instead of running every detector on every input.',
     tags: ['Deepfake detection', 'Optimization', 'MILP'],
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     org: 'Academia Sinica CITI · Dr. Chiu-Han Hsiao',
     period: 'Jul 2025 – Jan 2026',
     role: 'Research assistant',
-    cover: '/cards/card-moe.svg',
+    cover: '/art/moe.svg',
     tagline:
       'Reinforcement-learning routing for mixture-of-experts models that penalizes early errors and the errors they propagate down the chain.',
     tags: ['Mixture of experts', 'Reinforcement learning', 'Optimization'],
@@ -182,7 +182,7 @@ export const PROJECTS: Project[] = [
     org: 'Academia Sinica CITI × Taichung Veterans General Hospital',
     period: 'Jul 2024 – Jul 2025',
     role: 'Research collaboration · data ingestion and vector search',
-    cover: '/cards/card-casemgr.svg',
+    cover: '/art/casemgr.svg',
     tagline:
       'An oncology patient-education assistant that lets case managers retrieve source-traceable answers, and learns from their ratings.',
     tags: ['RAG', 'Healthcare', 'Vector search'],
@@ -227,7 +227,7 @@ export const PROJECTS: Project[] = [
     org: 'Coding101 · Silver Medal and Popularity Award',
     period: 'Jan 2024 – Mar 2024',
     role: 'Team lead (team of six)',
-    cover: '/cards/card-pillbox.svg',
+    cover: '/art/pillbox.svg',
     tagline:
       'A smart pillbox that sorts and dispenses pills, reminds by voice, and shows caregivers whether each dose was taken.',
     tags: ['Hardware', 'Computer vision', 'Web app'],
@@ -271,7 +271,7 @@ export const PROJECTS: Project[] = [
     org: 'National Taiwan University · team project',
     period: 'Spring 2026',
     role: 'Team member',
-    cover: '/cards/card-foco.svg',
+    cover: '/art/foco.svg',
     tagline:
       'A focus-companion mobile app where a virtual pet grows as you complete focus sessions, with reflection prompts and a working-style summary.',
     tags: ['Mobile app', 'Full stack'],
@@ -339,7 +339,7 @@ export const EXPERIENCE: Role[] = [
     period: 'Feb 2026 – present',
     project: 'second-thoughts',
     points: [
-      'Answer revision in speech-language models (Second Thoughts).',
+      'Answer revision across reasoning steps in speech-language models (Second Thoughts).',
       'Annotations for SES-Bench / SES-Judge, a learned metric for speech emotion similarity (74.96% preference accuracy).',
     ],
   },

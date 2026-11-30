@@ -62,10 +62,9 @@ export default function Home() {
                 <p className="card-tag">{p.tagline}</p>
                 <div className="card-metrics">
                   {p.metrics.slice(0, 2).map(m => (
-                    <div key={m.label}><strong>{m.value}</strong> <span>{m.label}</span></div>
+                    <div key={m.label}><strong>{m.value}</strong> {m.label}</div>
                   ))}
                 </div>
-                <div className="tags">{p.tags.map(t => <span key={t} className="tag">{t}</span>)}</div>
               </div>
             </Link>
           ))}
