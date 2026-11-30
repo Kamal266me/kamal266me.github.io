@@ -188,7 +188,6 @@ const ALL: Project[] = [
       'Three frozen detectors (Xception, UCF, SBI) evaluated on FaceForensics++, Celeb-DF v2 and DFDC.',
       'Sequential double-threshold cascade: below L accept as real, above H reject as fake, otherwise pass to the next detector. Order and thresholds are optimized by geometric programming and by an exhaustive histogram-based search.',
       'Parallel weighted fusion as the baseline, with weights and threshold optimized by MILP (HiGHS) using a MIP start, per-sample Big-M and dominance constraints.',
-      'All error rates counted video by video and reported on held-out halves.',
     ],
     diagram: `flowchart LR
   V[Video] --> D1[Detector 1]
@@ -372,7 +371,7 @@ const ALL: Project[] = [
       { value: 'Personal length', label: 'recommends the session length that works best for you' },
     ],
     problem:
-      'Focus timers are easy to start and easy to abandon. FOCO turns "getting things done" into a game and shows people how they actually work.',
+      'FOCO turns "getting things done" into a game: each completed session grows a virtual pet, and the app shows people how they actually work, including what distracts them and which session length suits them.',
     approach: [
       'Each timed session earns XP and levels up a 3D pet rendered with Three.js.',
       'The app records pauses and app switches during a session and asks for a short reflection afterwards.',
