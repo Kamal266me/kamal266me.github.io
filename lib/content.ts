@@ -406,6 +406,7 @@ export type Publication = {
   note: string
   href?: string
   pdf?: string
+  site?: string
 }
 
 export const PUBLICATIONS: Publication[] = [
@@ -414,6 +415,9 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Y.-S. Tsai, …, L.-C. Lee, H.-y. Lee',
     venue: 'ICASSP 2027',
     note: 'Co-author · under review',
+    href: 'https://arxiv.org/abs/2609.32504',
+    pdf: 'https://arxiv.org/pdf/2609.32504',
+    site: 'arXiv',
   },
   {
     title: 'Assessing the Necessity and Impact of Localized Traditional Chinese Function Calling Benchmarks',
@@ -422,6 +426,7 @@ export const PUBLICATIONS: Publication[] = [
     note: 'First author · pp. 215–220',
     href: 'https://aclanthology.org/2024.rocling-1.26/',
     pdf: 'https://aclanthology.org/2024.rocling-1.26.pdf',
+    site: 'ACL Anthology',
   },
 ]
 

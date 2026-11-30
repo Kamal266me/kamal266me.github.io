@@ -56,7 +56,7 @@ export default function Home() {
                 {(p.href || p.pdf) && (
                   <div className="pub-links">
                     {p.pdf && <a href={p.pdf} target="_blank" rel="noopener">PDF</a>}
-                    {p.href && <a href={p.href} target="_blank" rel="noopener">ACL Anthology</a>}
+                    {p.href && <a href={p.href} target="_blank" rel="noopener">{p.site ?? 'Link'}</a>}
                   </div>
                 )}
               </div>
