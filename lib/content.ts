@@ -91,7 +91,7 @@ const ALL: Project[] = [
     org: 'NTU Creativity and Entrepreneurship Program',
     period: 'Sep 2023 – Jul 2024',
     role: 'Product and development lead',
-    cover: '',
+    cover: '/covers/clinai.jpg',
     tagline: 'A conversational assistant that explains health-screening results in plain language, answers follow-up questions and sends check-up reminders.',
     tags: [],
     metrics: [
