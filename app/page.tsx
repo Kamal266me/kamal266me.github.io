@@ -9,20 +9,22 @@ export default function Home() {
 
       <header className="hero wrap">
         <div className="hero-text">
-          <div className="hero-top">
-            <img src="/flower.jpg" alt="" className="hero-avatar" />
-            <div className="eyebrow">National Taiwan University · Taipei</div>
-          </div>
+          <div className="eyebrow">National Taiwan University · Taipei</div>
           <h1 className="hero-name">
             Liang-Chieh <em>(Nia)</em> Lee
           </h1>
           <p className="hero-line">{PROFILE.line}</p>
           <p className="hero-intro">{PROFILE.intro}</p>
-          <p className="hero-interests">{PROFILE.interests.join(' · ')}</p>
           <div className="hero-actions">
             <a href="#projects" className="btn btn-primary">View projects →</a>
             <a href={PROFILE.github} className="btn" target="_blank" rel="noopener">GitHub</a>
             <a href={PROFILE.linkedin} className="btn" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <div className="hero-art">
+          <img src="/flower.jpg" alt="" className="hero-img" />
+          <div className="hero-chips">
+            {PROFILE.interests.map(i => <span key={i} className="chip">{i}</span>)}
           </div>
         </div>
       </header>
